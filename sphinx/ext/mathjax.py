@@ -15,7 +15,7 @@ from docutils import nodes
 
 import sphinx
 from sphinx.errors import ExtensionError
-from sphinx.locale import _
+from sphinx.locale import _, __
 from sphinx.util.math import get_node_equation_number
 
 if TYPE_CHECKING:
@@ -111,20 +111,20 @@ def install_mathjax(
             case str(config_filename):
                 config_filepath = app.srcdir / config_filename
                 if not config_filepath.exists():
-                    raise ExtensionError(f'mathjax3_config file not found')
+                    raise ExtensionError(__('mathjax3_config file not found'))
                 if not config_filepath.is_file():
-                    raise ExtensionError('mathjax3_config is not a file')
+                    raise ExtensionError(__('mathjax3_config is not a file'))
                 if config_filepath.suffix != '.js':
-                    raise ExtensionError('mathjax3_config must be a .js file')
+                    raise ExtensionError(__('mathjax3_config must be a .js file'))
                 with config_filepath.open(encoding='utf-8') as f:
                     body = f.read()
                 builder.add_js_file('', body=body)
             case dict(config_dict):
-                body = f"window.MathJax = {json.dumps(config_dict)}"
+                body = f'window.MathJax = {json.dumps(config_dict)}'
                 builder.add_js_file('', body=body)
             case _:
                 raise ExtensionError(
-                    'mathjax3_config must be a str (filename), dict, or None'
+                    __('mathjax3_config must be a str (filename), dict, or None')
                 )
 
         options = {}
